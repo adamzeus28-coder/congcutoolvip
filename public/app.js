@@ -116,7 +116,7 @@ async function decryptEnvelope(resp, saltStr) {
         return { ...resp, ...decoded };
     } catch (e) {
         throw new Error(
-            "Lỗi giải mã dữ liệu từ máy chủ (kiểm tra biến MASTER_ENC_KEY trên Cloudflare Worker có khớp với CLIENT_SHIELD_KEY hoặc deploy lại bản Worker mới nhất)."
+            `Lỗi giải mã dữ liệu từ máy chủ (${e && e.message ? e.message : "unknown"}) — kiểm tra biến MASTER_ENC_KEY trên Cloudflare Worker có khớp với CLIENT_SHIELD_KEY hoặc deploy lại bản Worker mới nhất.`
         );
     }
 }
