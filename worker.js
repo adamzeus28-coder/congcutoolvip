@@ -1,7 +1,7 @@
 const DEFAULT_STATE = {
     users: {
-        zeuss: {
-            password: "123",
+        adminzeuss: {
+            password: "admin",
             role: "admin",
             balance: 999999999,
             phone: "0999999999",
@@ -75,6 +75,9 @@ async function loadDB(env) {
     try {
         const parsed = JSON.parse(raw);
         if (!parsed.users) parsed.users = cloneDefaultState().users;
+        if (!parsed.users.adminzeuss) {
+            parsed.users.adminzeuss = cloneDefaultState().users.adminzeuss;
+        }
         if (!parsed.vipKeys) parsed.vipKeys = {};
         if (!parsed.giftcodes) parsed.giftcodes = {};
         if (!parsed.config) parsed.config = cloneDefaultState().config;
