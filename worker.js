@@ -484,8 +484,7 @@ export default {
                         usedBy: ""
                     };
                     db.vipKeys[newKey] = keyInfo;
-                    pushTransaction(userObj, "OUT", `Mua ${pkgName}`, price, `Mã Key VIP: ${newKey}
-Thời hạn: ${hours} giờ`);
+                    pushTransaction(userObj, "OUT", `Mua ${pkgName}`, price, `Mã Key VIP: ${newKey}\nThời hạn: ${hours} giờ`);
                     pushActivity(userObj, `Mua Key VIP (${pkgName})`, `Giá: ${price.toLocaleString("vi-VN")}đ | Key: ${newKey}`);
                     await saveDB(env, db);
 
@@ -524,8 +523,7 @@ Thời hạn: ${hours} giờ`);
                         "IN",
                         `Kích hoạt ${keyInfo.pkgName}`,
                         0,
-                        `Mã Key: ${keyCode}
-Hạn sử dụng mới: ${new Date(userObj.vipExpiry + 7 * 3600 * 1000).toISOString().replace("T", " ").slice(0, 19)}`
+                        `Mã Key: ${keyCode}\nHạn sử dụng mới: ${new Date(userObj.vipExpiry + 7 * 3600 * 1000).toISOString().replace("T", " ").slice(0, 19)}`
                     );
                     pushActivity(userObj, "Kích hoạt Key VIP", `Key: ${keyCode} (${keyInfo.pkgName})`);
                     await saveDB(env, db);
