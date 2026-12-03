@@ -1,0 +1,12 @@
+name = "congnghetoolzeuss9"
+main = "worker.js"
+compatibility_date = "2026-04-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "ZEUSS_KV"
+id = "cfcc1efb1d0842f7b11dc515242f94fd"
+preview_id = "cfcc1efb1d0842f7b11dc515242f94fd"
